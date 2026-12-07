@@ -44,19 +44,17 @@ ReaderUI.onReaderReady = function(self, ...)
 
     local d, kb
 
+    -- Shift key label is a Private Use glyph (U+F535), not an empty string.
+    local SHIFT_LABEL = "\238\180\181"
+
+    -- Runs after the shift tap on the symbols page: check the second page.
     local stageF = guard(function()
-        -- Shift key on the symbols page gives the second symbols page.
-        local shift = findKey(kb, "")
-        assert(shift, "shift key not found on symbols page")
-        shift.callback()
-        UIManager:scheduleIn(2, guard(function()
-            local euro = findKey(kb, "€")
-            io.stderr:write("PLAINKB sym_shift=" .. ((euro ~= nil) and "PASS" or "FAIL") .. "\n")
-            UIManager:forceRePaint()
-            Screen:shot(out .. "-symbols2.png")
-            io.stderr:write("PLAINKB done\n")
-            os.exit(0)
-        end))
+        local euro = findKey(kb, "€")
+        io.stderr:write("PLAINKB sym_shift=" .. ((euro ~= nil) and "PASS" or "FAIL") .. "\n")
+        UIManager:forceRePaint()
+        Screen:shot(out .. "-symbols2.png")
+        io.stderr:write("PLAINKB done\n")
+        os.exit(0)
     end)
 
     local stageE = guard(function()
@@ -65,7 +63,7 @@ ReaderUI.onReaderReady = function(self, ...)
         io.stderr:write("PLAINKB sym_page=" .. ((abc and arrow) and "PASS" or "FAIL") .. "\n")
         UIManager:forceRePaint()
         Screen:shot(out .. "-symbols.png")
-        local shift = findKey(kb, "")
+        local shift = findKey(kb, SHIFT_LABEL)
         assert(shift, "shift key not found on symbols page")
         shift.callback()
         UIManager:scheduleIn(2, stageF)
