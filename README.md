@@ -13,8 +13,8 @@ KOReader's stock English layout is built for power users. Its punctuation keys c
 - Comma and full stop on the bottom row, with ! and ? on swipe up.
 - A symbols page with the characters you need for writing, and cursor keys in place of comma and full stop.
 - A second symbols page (Shift on the symbols page) with currency, marks, and common maths signs.
-- Double-tap space after a word types ". ".
-- No maths symbols on the letters page, and no Σ label on X.
+- Type two spaces after a word or number to get ". " (the same as phone keyboards).
+- No maths symbols on the letters page. The X key has no Σ label and no Σ on its swipe.
 
 Everything else works as stock: hold a letter for accents, hold backspace to delete to the start of the line, swipe left on backspace to delete a word, and hold ← or → to jump to the start or end of the line.
 
@@ -43,7 +43,7 @@ Symbols page (reached with [123]; press [ABC] to go back):
 Symbols page 2 (Shift on the symbols page):
 
 ```
- € £ ¥ ¢ ° § ¶ © ® ™ / – — • · ± × ÷ ≠ ≈ ~ / < > ≤ ≥ ¡ ¿ ‹ › ‰ № / ½ ¼ ¾ ¹ ² ³ °
+ € £ ¥ ¢ ° § ¶ © ® ™ / – — • · ± × ÷ ≠ ≈ ~ / < > ≤ ≥ ¡ ¿ ‹ › ‰ № / ½ ¼ ¾ ¹ ² ³ †
 ```
 
 Use [🌐] to switch to another keyboard layout you have enabled.
@@ -55,20 +55,24 @@ Use [🌐] to switch to another keyboard layout you have enabled.
    - Kindle: `koreader/plugins/` on the USB drive.
    - Kobo: `.adds/koreader/plugins/`.
 3. Restart KOReader.
-4. Open the top menu, then ⚙ Settings > Keyboard > Keyboard layout, and tick "English (plain)".
+4. Open the top menu, then ⚙ Settings > Keyboard > Keyboard layouts, and tick "English (plain) (en_plain)".
 
 To type with it, open any text field. Switch between layouts with the 🌐 key.
 
 ## Uninstall
 
-Delete the `plainkeyboard.koplugin` folder from KOReader's `plugins` folder and restart KOReader. KOReader falls back to the stock English layout.
+1. Open the top menu, then ⚙ Settings > Keyboard > Keyboard layouts, and untick "English (plain) (en_plain)". Do this first: if the plugin is removed while it is still ticked, the 🌐 key cycles to a missing layout and one tap does nothing.
+2. Delete the `plainkeyboard.koplugin` folder from KOReader's `plugins` folder.
+3. Restart KOReader. It falls back to the stock English layout.
 
 ## Compatibility
 
-Tested on KOReader v2026.07.2 on a Kindle. It should work on any KOReader device (Kobo, PocketBook, Android), because it only uses KOReader's own keyboard code. Uses KOReader's own key popups (accents on hold) at runtime.
+Tested on KOReader v2026.07.2 in the desktop emulator. It should work on any KOReader device (Kindle, Kobo, PocketBook, Android), because it only uses KOReader's own keyboard code. Testing on real devices is welcome: if it works or breaks for you, please open an issue on the repository.
+
+Uses KOReader's own key popups (accents on hold) at runtime.
 
 ## License
 
-AGPL-3.0-or-later, the same licence as KOReader. See `LICENSE`.
+AGPL-3.0-or-later (KOReader itself is AGPL-3.0). See `LICENSE`.
 
 Not affiliated with the KOReader project.
