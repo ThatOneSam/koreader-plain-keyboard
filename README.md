@@ -55,13 +55,13 @@ Use [🌐] to switch to another keyboard layout you have enabled.
    - Kindle: `koreader/plugins/` on the USB drive.
    - Kobo: `.adds/koreader/plugins/`.
 3. Restart KOReader.
-4. Open the top menu, then ⚙ Settings > Keyboard > Keyboard layouts, and tick "English (plain) (en_plain)".
+4. Open the top menu, then ⚙ Settings > Device > Keyboard > Keyboard layouts, and tick "English (plain) (en_plain)".
 
 To type with it, open any text field. Switch between layouts with the 🌐 key.
 
 ## Uninstall
 
-1. Open the top menu, then ⚙ Settings > Keyboard > Keyboard layouts, and untick "English (plain) (en_plain)". Do this first: if the plugin is removed while it is still ticked, the 🌐 key cycles to a missing layout and one tap does nothing.
+1. Open the top menu, then ⚙ Settings > Device > Keyboard > Keyboard layouts, and untick "English (plain) (en_plain)". Do this first: if the plugin is removed while it is still ticked, the 🌐 key cycles to a missing layout and one tap does nothing.
 2. Delete the `plainkeyboard.koplugin` folder from KOReader's `plugins` folder.
 3. Restart KOReader. It falls back to the stock English layout.
 
