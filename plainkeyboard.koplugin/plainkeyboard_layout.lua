@@ -8,9 +8,9 @@ local en_popup = dofile("frontend/ui/data/keyboardlayouts/keypopup/en_popup.lua"
 
 -- Shift and Backspace are Private Use Area glyphs. KOReader's VirtualKey matches
 -- them by exact label, so these are the same bytes as the stock layout
--- (U+ED35 and U+EB7F), written as escapes to keep invisible characters out of source.
+-- (U+ED35 and U+E76D), written as escapes to keep invisible characters out of source.
 local SHIFT_LABEL = "\238\180\181"
-local BACKSPACE_LABEL = "\238\173\191"
+local BACKSPACE_LABEL = "\238\157\173"
 
 -- Stock x/X carry a Greek "Σ" corner label that reads as a typo on a note keyboard.
 local function without_alt_label(popup)
