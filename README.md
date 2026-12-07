@@ -2,6 +2,8 @@
 
 A KOReader plugin that adds an "English (plain)" on-screen keyboard layout for everyday note typing.
 
+> **Heads up:** this plugin is entirely vibe-coded. I built it with an AI assistant to fix a problem I kept running into myself: typing a quick note on a highlight shouldn't mean hunting for the apostrophe. It works for me, but no seasoned KOReader developer has reviewed it. Use it at your own risk. Issues and pull requests are welcome.
+
 ## Why
 
 KOReader's stock English layout is built for power users. Its punctuation keys carry regex and CSS characters, its symbol page is full of maths, and the apostrophe is only reachable by swiping. Plain Keyboard puts the common punctuation where you expect it and leaves the rest of KOReader alone.
