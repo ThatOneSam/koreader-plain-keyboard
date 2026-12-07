@@ -69,7 +69,7 @@ To type with it, open any text field. Switch between layouts with the 🌐 key.
 
 ## Compatibility
 
-Tested on KOReader v2026.07.2 in the desktop emulator. It should work on any KOReader device (Kindle, Kobo, PocketBook, Android), because it only uses KOReader's own keyboard code. Testing on real devices is welcome: if it works or breaks for you, please open an issue on the repository.
+Tested on KOReader v2026.07.2 on a Kindle (firmware 5.20.1) and in the desktop emulator. It should also work on other KOReader devices (Kobo, PocketBook, Android), because it only uses KOReader's own keyboard code. Reports from other devices are welcome: if it works or breaks for you, please open an issue on the repository.
 
 Uses KOReader's own key popups (accents on hold) at runtime.
 
