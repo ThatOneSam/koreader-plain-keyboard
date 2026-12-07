@@ -1,0 +1,74 @@
+# Plain Keyboard
+
+A KOReader plugin that adds an "English (plain)" on-screen keyboard layout for everyday note typing.
+
+## Why
+
+KOReader's stock English layout is built for power users. Its punctuation keys carry regex and CSS characters, its symbol page is full of maths, and the apostrophe is only reachable by swiping. Plain Keyboard puts the common punctuation where you expect it and leaves the rest of KOReader alone.
+
+## What's different
+
+- Digits 1-0 in the top row, QWERTY below.
+- A dedicated apostrophe key to the right of L (tap for ', swipe up for ").
+- Comma and full stop on the bottom row, with ! and ? on swipe up.
+- A symbols page with the characters you need for writing, and cursor keys in place of comma and full stop.
+- A second symbols page (Shift on the symbols page) with currency, marks, and common maths signs.
+- Double-tap space after a word types ". ".
+- No maths symbols on the letters page, and no Σ label on X.
+
+Everything else works as stock: hold a letter for accents, hold backspace to delete to the start of the line, swipe left on backspace to delete a word, and hold ← or → to jump to the start or end of the line.
+
+## Layout
+
+Letters page:
+
+```
+ 1 2 3 4 5 6 7 8 9 0
+  q w e r t y u i o p
+   a s d f g h j k l '
+   z x c v b n m
+ [123] [🌐] , [    space    ] . [Enter]
+```
+
+Symbols page (reached with [123]; press [ABC] to go back):
+
+```
+ ! @ # $ % & * ( ) ^
+  - _ = + / \ : ; ? …
+   ' " “ ” ‘ ’ « » ` |
+   [ ] { } < > #
+ [ABC] [🌐] ← [    space    ] → [Enter]
+```
+
+Symbols page 2 (Shift on the symbols page):
+
+```
+ € £ ¥ ¢ ° § ¶ © ® ™ / – — • · ± × ÷ ≠ ≈ ~ / < > ≤ ≥ ¡ ¿ ‹ › ‰ № / ½ ¼ ¾ ¹ ² ³ °
+```
+
+Use [🌐] to switch to another keyboard layout you have enabled.
+
+## Install
+
+1. Download this repository: on GitHub choose Code > Download ZIP, or use a release.
+2. Unzip it and copy the `plainkeyboard.koplugin` folder into KOReader's `plugins` folder:
+   - Kindle: `koreader/plugins/` on the USB drive.
+   - Kobo: `.adds/koreader/plugins/`.
+3. Restart KOReader.
+4. Open the top menu, then ⚙ Settings > Keyboard > Keyboard layout, and tick "English (plain)".
+
+To type with it, open any text field. Switch between layouts with the 🌐 key.
+
+## Uninstall
+
+Delete the `plainkeyboard.koplugin` folder from KOReader's `plugins` folder and restart KOReader. KOReader falls back to the stock English layout.
+
+## Compatibility
+
+Tested on KOReader v2026.07.2 on a Kindle. It should work on any KOReader device (Kobo, PocketBook, Android), because it only uses KOReader's own keyboard code. Uses KOReader's own key popups (accents on hold) at runtime.
+
+## License
+
+AGPL-3.0-or-later, the same licence as KOReader. See `LICENSE`.
+
+Not affiliated with the KOReader project.
