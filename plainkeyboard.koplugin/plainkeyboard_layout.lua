@@ -12,18 +12,25 @@ local en_popup = dofile("frontend/ui/data/keyboardlayouts/keypopup/en_popup.lua"
 local SHIFT_LABEL = "\238\180\181"
 local BACKSPACE_LABEL = "\238\157\173"
 
--- Stock x/X carry a Greek "Σ" corner label that reads as a typo on a note keyboard.
-local function without_alt_label(popup)
+-- Stock x/X carry a Greek capital sigma (U+03A3, written as bytes) as a corner
+-- label and in the swipe list; it reads as a typo on a note keyboard. Drop the
+-- label and replace the sigma slot with "×".
+local SIGMA = "\206\163"
+local function without_sigma(popup)
     local copy = {}
     for k, v in pairs(popup) do
-        copy[k] = v
+        if v == SIGMA then
+            copy[k] = "×"
+        else
+            copy[k] = v
+        end
     end
     copy.alt_label = nil
     return copy
 end
 
-local x_lower = without_alt_label(en_popup._x_)
-local x_upper = without_alt_label(en_popup._X_)
+local x_lower = without_sigma(en_popup._x_)
+local x_upper = without_sigma(en_popup._X_)
 
 -- Apostrophe on the main page, with the double quote as its north swipe.
 local apostrophe = { "'", north = '"', alt_label = '"' }
@@ -48,7 +55,12 @@ local function wrapInputBox(inputbox)
     local own_addChars = rawget(inputbox, "addChars")
 
     inputbox.addChars = function(self, chars)
-        if chars == " " and self.charpos >= 3 then
+        -- The wrap outlives this keyboard (it sits on the InputText), so only
+        -- act while en_plain is the active layout. The InputText has no keyboard
+        -- reference, so read the same setting VirtualKeyboard:getKeyboardLayout uses.
+        local layout = G_reader_settings:readSetting("keyboard_layout")
+            or G_reader_settings:readSetting("language")
+        if layout == "en_plain" and chars == " " and self.charpos and self.charpos >= 3 then
             local prev = self.charlist[self.charpos - 1]
             local before = self.charlist[self.charpos - 2]
             if prev == " " and before and before:match("^%w$") then
@@ -124,7 +136,7 @@ return {
             { en_popup._V_, en_popup._v_, "¹", "}" },
             { en_popup._B_, en_popup._b_, "²", "<" },
             { en_popup._N_, en_popup._n_, "³", ">" },
-            { en_popup._M_, en_popup._m_, "°", "#" },
+            { en_popup._M_, en_popup._m_, "†", "#" },
             backspace_key,
         },
         -- Row 5: mode, globe, comma, space, period, enter (1.5 + 1 + 1 + 4 + 1 + 1.5 = 10.0)
