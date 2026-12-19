@@ -26,6 +26,8 @@ Everything else works as stock: hold a letter for accents, hold backspace to del
 
 Letters page:
 
+<img src="images/letters.png" alt="The letters page" width="480">
+
 ```
  1 2 3 4 5 6 7 8 9 0
   q w e r t y u i o p
@@ -36,6 +38,8 @@ Letters page:
 
 Symbols page (reached with [123]; press [ABC] to go back):
 
+<img src="images/symbols.png" alt="The symbols page" width="480">
+
 ```
  ! @ # $ % & * ( ) ^
   - _ = + / \ : ; ? …
@@ -45,6 +49,8 @@ Symbols page (reached with [123]; press [ABC] to go back):
 ```
 
 Symbols page 2 (Shift on the symbols page):
+
+<img src="images/symbols2.png" alt="The second symbols page" width="480">
 
 ```
  € £ ¥ ¢ ° § ¶ © ® ™ / – — • · ± × ÷ ≠ ≈ ~ / < > ≤ ≥ ¡ ¿ ‹ › ‰ № / ½ ¼ ¾ ¹ ² ³ †
