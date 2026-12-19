@@ -1,4 +1,5 @@
 # Plain Keyboard
+[![Downloads](https://img.shields.io/github/downloads/ThatOneSam/koreader-plain-keyboard/total?color=blue)](https://github.com/ThatOneSam/koreader-plain-keyboard/releases)
 
 A KOReader plugin that adds an "English (plain)" on-screen keyboard layout for everyday note typing.
 
