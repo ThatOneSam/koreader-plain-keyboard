@@ -1,6 +1,6 @@
 # Simple English Keyboard
 [![Emulator tests](https://github.com/ThatOneSam/koreader-simple-english-keyboard/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/ThatOneSam/koreader-simple-english-keyboard/actions/workflows/test.yml)
-[![Downloads](https://img.shields.io/github/downloads/ThatOneSam/koreader-simple-english-keyboard/total?color=blue)](https://github.com/ThatOneSam/koreader-simple-english-keyboard/releases)
+[![Downloads](https://img.shields.io/github/downloads/ThatOneSam/koreader-simple-english-keyboard/total?color=blue&label=Downloads)](https://github.com/ThatOneSam/koreader-simple-english-keyboard/releases)
 
 A KOReader plugin that adds an "English (simple)" on-screen keyboard layout for everyday note typing.
 
