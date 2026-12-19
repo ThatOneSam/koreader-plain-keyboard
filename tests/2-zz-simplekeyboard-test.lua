@@ -1,7 +1,7 @@
--- Emulator-only KOReader user patch for Plain Keyboard. NOT shipped with the plugin.
--- Runs only when PLAINKB_TEST_OUT is set (screenshot path prefix, e.g. /out/plainkb).
--- Prints PLAINKB lines to stderr. Never install this on a real device.
-local out = os.getenv("PLAINKB_TEST_OUT")
+-- Emulator-only KOReader user patch for Simple English Keyboard. NOT shipped with the plugin.
+-- Runs only when SIMPLEKB_TEST_OUT is set (screenshot path prefix, e.g. /out/simplekb).
+-- Prints SIMPLEKB lines to stderr. Never install this on a real device.
+local out = os.getenv("SIMPLEKB_TEST_OUT")
 if not out then return end
 
 local ReaderUI = require("apps/reader/readerui")
@@ -14,7 +14,7 @@ local function guard(fn)
     return function()
         local ok, err = pcall(fn)
         if not ok then
-            io.stderr:write("PLAINKB error=" .. tostring(err) .. "\n")
+            io.stderr:write("SIMPLEKB error=" .. tostring(err) .. "\n")
             os.exit(1)
         end
     end
@@ -62,7 +62,7 @@ ReaderUI.onReaderReady = function(self, ...)
 
     -- Prints one PASS/FAIL line and records the name when it fails.
     local function check(name, ok, detail)
-        io.stderr:write("PLAINKB " .. name .. "=" .. (ok and "PASS" or "FAIL")
+        io.stderr:write("SIMPLEKB " .. name .. "=" .. (ok and "PASS" or "FAIL")
             .. ((not ok and detail) and (" " .. detail) or "") .. "\n")
         if not ok then table.insert(failures, name) end
     end
@@ -73,11 +73,11 @@ ReaderUI.onReaderReady = function(self, ...)
     -- Last stage: print the overall result, then exit with its status.
     local function finish()
         if #failures == 0 then
-            io.stderr:write("PLAINKB result=PASS\n")
+            io.stderr:write("SIMPLEKB result=PASS\n")
         else
-            io.stderr:write("PLAINKB result=FAIL " .. table.concat(failures, " ") .. "\n")
+            io.stderr:write("SIMPLEKB result=FAIL " .. table.concat(failures, " ") .. "\n")
         end
-        io.stderr:write("PLAINKB done\n")
+        io.stderr:write("SIMPLEKB done\n")
         os.exit(#failures == 0 and 0 or 1)
     end
 
@@ -88,7 +88,7 @@ ReaderUI.onReaderReady = function(self, ...)
         d._input_widget:addChars(" ")
         d._input_widget:addChars(" ")
         local text = d:getInputText()
-        io.stderr:write("PLAINKB unwrap_text=[" .. text .. "]\n")
+        io.stderr:write("SIMPLEKB unwrap_text=[" .. text .. "]\n")
         check("unwrap", text == "a  ", "text=[" .. text .. "]")
         finish()
     end)
@@ -161,15 +161,15 @@ ReaderUI.onReaderReady = function(self, ...)
         assert(kb, "keyboard not found")
 
         local layoutValue = G_reader_settings:readSetting("keyboard_layout")
-        check("layout", layoutValue == "en_plain", "value=" .. tostring(layoutValue))
-        io.stderr:write("PLAINKB rows=" .. #kb.KEYS .. "\n")
+        check("layout", layoutValue == "en_simple", "value=" .. tostring(layoutValue))
+        io.stderr:write("SIMPLEKB rows=" .. #kb.KEYS .. "\n")
 
         local widthsOk = true
         for i, row in ipairs(kb.KEYS) do
             local total = 0
             for _, key in ipairs(row) do total = total + keyWidth(key) end
             if math.abs(total - 10) > 0.01 then widthsOk = false end
-            io.stderr:write("PLAINKB row" .. i .. " width=" .. total .. "\n")
+            io.stderr:write("SIMPLEKB row" .. i .. " width=" .. total .. "\n")
         end
         check("widths", widthsOk)
 
@@ -181,16 +181,16 @@ ReaderUI.onReaderReady = function(self, ...)
         findKey(kb, "_").callback()
         findKey(kb, "_").callback()
         local text = d:getInputText()
-        io.stderr:write("PLAINKB text=[" .. text .. "]\n")
+        io.stderr:write("SIMPLEKB text=[" .. text .. "]\n")
         check("double_space", text == "it's. ", "text=[" .. text .. "]")
         UIManager:scheduleIn(1, stageC)
     end)
 
     local stageA = guard(function()
-        G_reader_settings:saveSetting("keyboard_layout", "en_plain")
-        G_reader_settings:saveSetting("keyboard_layouts", { "en_plain", "en" })
+        G_reader_settings:saveSetting("keyboard_layout", "en_simple")
+        G_reader_settings:saveSetting("keyboard_layouts", { "en_simple", "en" })
         local InputDialog = require("ui/widget/inputdialog")
-        d = InputDialog:new{ title = "Plain keyboard test", input = "" }
+        d = InputDialog:new{ title = "Simple keyboard test", input = "" }
         UIManager:show(d)
         d:onShowKeyboard()
         UIManager:scheduleIn(2, stageB)

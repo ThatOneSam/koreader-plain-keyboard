@@ -1,0 +1,36 @@
+name: Emulator tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  KOREADER_VERSION: v2026.07.1
+  KOREADER_SHA256: 299aadb28147a25e9432ced1214ea444a4184393b5ae97cf42402c8a61b1a1b0
+
+jobs:
+  emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download KOReader
+        run: |
+          curl -fsSL --retry 3 -o koreader.tar.xz \
+            "https://github.com/koreader/koreader/releases/download/$KOREADER_VERSION/koreader-linux-x86_64-$KOREADER_VERSION.tar.xz"
+          echo "$KOREADER_SHA256  koreader.tar.xz" | sha256sum -c
+          mkdir koreader-linux
+          tar -xf koreader.tar.xz -C koreader-linux
+      - name: Test the keyboard in KOReader
+        run: bash tests/run.sh koreader-linux test-output
+      - name: Keep the screenshots and log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: keyboard-screenshots
+          path: test-output

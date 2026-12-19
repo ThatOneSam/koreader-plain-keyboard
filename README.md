@@ -1,13 +1,14 @@
-# Plain Keyboard
-[![Downloads](https://img.shields.io/github/downloads/ThatOneSam/koreader-plain-keyboard/total?color=blue)](https://github.com/ThatOneSam/koreader-plain-keyboard/releases)
+# Simple English Keyboard
+[![Emulator tests](https://github.com/ThatOneSam/koreader-simple-english-keyboard/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/ThatOneSam/koreader-simple-english-keyboard/actions/workflows/test.yml)
+[![Downloads](https://img.shields.io/github/downloads/ThatOneSam/koreader-simple-english-keyboard/total?color=blue)](https://github.com/ThatOneSam/koreader-simple-english-keyboard/releases)
 
-A KOReader plugin that adds an "English (plain)" on-screen keyboard layout for everyday note typing.
+A KOReader plugin that adds an "English (simple)" on-screen keyboard layout for everyday note typing.
 
 > **Heads up:** this plugin is entirely vibe-coded. I built it with an AI assistant to fix a problem I kept running into myself: typing a quick note on a highlight shouldn't mean hunting for the apostrophe. It works for me, but no seasoned KOReader developer has reviewed it. Use it at your own risk. Issues and pull requests are welcome.
 
 ## Why
 
-KOReader's stock English layout is built for power users. Its punctuation keys carry regex and CSS characters, its symbol page is full of maths, and the apostrophe is only reachable by swiping. Plain Keyboard puts the common punctuation where you expect it and leaves the rest of KOReader alone.
+KOReader's stock English layout is built for power users. Its punctuation keys carry regex and CSS characters, its symbol page is full of maths, and the apostrophe is only reachable by swiping. Simple English Keyboard puts the common punctuation where you expect it and leaves the rest of KOReader alone.
 
 ## What's different
 
@@ -54,18 +55,22 @@ Use [🌐] to switch to another keyboard layout you have enabled.
 ## Install
 
 1. Download this repository: on GitHub choose Code > Download ZIP, or use a release.
-2. Unzip it and copy the `plainkeyboard.koplugin` folder into KOReader's `plugins` folder:
+2. Unzip it and copy the `simplekeyboard.koplugin` folder into KOReader's `plugins` folder:
    - Kindle: `koreader/plugins/` on the USB drive.
    - Kobo: `.adds/koreader/plugins/`.
 3. Restart KOReader.
-4. Open the top menu, then ⚙ Settings > Device > Keyboard > Keyboard layouts, and tick "English (plain) (en_plain)".
+4. Open the top menu, then ⚙ Settings > Device > Keyboard > Keyboard layouts, and tick "English (simple) (en_simple)".
 
 To type with it, open any text field. Switch between layouts with the 🌐 key.
 
+### Upgrading from Plain Keyboard 1.0.0
+
+Version 1.1.0 changed the plugin's name. Untick "English (plain) (en_plain)" in Keyboard layouts and delete the `plainkeyboard.koplugin` folder. Then install as above.
+
 ## Uninstall
 
-1. Open the top menu, then ⚙ Settings > Device > Keyboard > Keyboard layouts, and untick "English (plain) (en_plain)". Do this first: if the plugin is removed while it is still ticked, the 🌐 key cycles to a missing layout and one tap does nothing.
-2. Delete the `plainkeyboard.koplugin` folder from KOReader's `plugins` folder.
+1. Open the top menu, then ⚙ Settings > Device > Keyboard > Keyboard layouts, and untick "English (simple) (en_simple)". Do this first: if the plugin is removed while it is still ticked, the 🌐 key cycles to a missing layout and one tap does nothing.
+2. Delete the `simplekeyboard.koplugin` folder from KOReader's `plugins` folder.
 3. Restart KOReader. It falls back to the stock English layout.
 
 ## Compatibility

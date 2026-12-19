@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Layout table for the "English (plain)" on-screen keyboard. Registered by main.lua.
+-- Layout table for the "English (simple)" on-screen keyboard. Registered by main.lua.
 --
 -- Key entry format (KOReader's): { Shift letters, letters, Shift+Sym, Sym }.
 -- Popup tables come from KOReader's own en_popup so swipes match the stock layout.
@@ -45,10 +45,10 @@ local backspace_key = { label = BACKSPACE_LABEL, width = 1.5 }
 -- into ". " (the usual iOS/Android shortcut). The wrapper is a per-inputbox
 -- instance field, so unwrapping restores exactly what was there before.
 local function wrapInputBox(inputbox)
-    if inputbox._plainkeyboard_wrapped then
+    if inputbox._simplekeyboard_wrapped then
         return nil
     end
-    inputbox._plainkeyboard_wrapped = true
+    inputbox._simplekeyboard_wrapped = true
 
     local orig_addChars = inputbox.addChars
     local orig_delChar = inputbox.delChar
@@ -56,11 +56,11 @@ local function wrapInputBox(inputbox)
 
     inputbox.addChars = function(self, chars)
         -- The wrap outlives this keyboard (it sits on the InputText), so only
-        -- act while en_plain is the active layout. The InputText has no keyboard
+        -- act while en_simple is the active layout. The InputText has no keyboard
         -- reference, so read the same setting VirtualKeyboard:getKeyboardLayout uses.
         local layout = G_reader_settings:readSetting("keyboard_layout")
             or G_reader_settings:readSetting("language")
-        if layout == "en_plain" and chars == " " and self.charpos and self.charpos >= 3 then
+        if layout == "en_simple" and chars == " " and self.charpos and self.charpos >= 3 then
             local prev = self.charlist[self.charpos - 1]
             local before = self.charlist[self.charpos - 2]
             if prev == " " and before and before:match("^%w$") then
@@ -73,9 +73,9 @@ local function wrapInputBox(inputbox)
     end
 
     return function()
-        if inputbox._plainkeyboard_wrapped then
+        if inputbox._simplekeyboard_wrapped then
             inputbox.addChars = own_addChars
-            inputbox._plainkeyboard_wrapped = nil
+            inputbox._simplekeyboard_wrapped = nil
         end
     end
 end
